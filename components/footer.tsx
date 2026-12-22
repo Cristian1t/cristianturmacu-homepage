@@ -5,7 +5,7 @@ export function Footer({ lang }: { lang: Lang }) {
   const { contact } = getDictionary(lang)
 
   return (
-    <footer id="contact" className="bg-orange text-coal">
+    <footer id="contact" className="bg-brand text-on-brand">
       <div className="wrap py-14 md:py-20">
         <h2 className="text-3xl leading-tight md:text-4xl">{contact.title}</h2>
         <p className="mt-4 max-w-[36rem]">{contact.text}</p>
