@@ -1,6 +1,6 @@
 # cristianturmacu.com
 
-Personal website of Cristian Turmacu. Next.js (App Router), TypeScript, Tailwind CSS and three.js.
+Personal website of Cristian Turmacu. Next.js (App Router), TypeScript and Tailwind CSS.
 
 ```bash
 pnpm install
@@ -10,13 +10,13 @@ pnpm lint
 pnpm typecheck
 ```
 
-All projects, timeline entries, skills and links are in `lib/content.ts`. To add a project, add an entry to `projects` and a screenshot in `public/images/projects/`.
+## Content
 
-`public/computer.glb` is the [retro computer by Brandon Westlake](https://sketchfab.com/dr.badass2142), compressed with:
+- `lib/content.ts` holds facts that are the same everywhere: projects, links, screenshots, skills.
+- `lib/locales/en.ts`, `ro.ts` and `it.ts` hold the words. TypeScript reports any text missing from a language.
 
-```bash
-npx @gltf-transform/cli optimize original.glb public/computer.glb \
-  --compress meshopt --texture-compress webp --texture-size 1024 --simplify false
-```
+English lives at `/`, Romanian at `/ro` and Italian at `/it`.
 
-`public/images/computer.webp` is the still image shown until the model loads. It must match the starting angle in `lib/computer-scene.ts`.
+To add a project, add an entry to `projects` in `lib/content.ts`, 1600 × 1012 screenshots in `public/images/projects/`, and its text in all three languages. It then appears on the monitor, in the project list and on its own page.
+
+Colours for both themes are at the top of `app/globals.css`. The share images are `public/images/og-*.png`.

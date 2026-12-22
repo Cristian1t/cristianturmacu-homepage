@@ -1,6 +1,6 @@
 'use client'
 
-export function ThemeToggle() {
+export function ThemeToggle({ label }: { label: string }) {
   const toggle = () => {
     const root = document.documentElement
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
@@ -16,8 +16,8 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Switch between light and dark theme"
-      className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-panel"
+      aria-label={label}
+      className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-device hover:text-on-device"
     >
       <svg
         viewBox="0 0 24 24"

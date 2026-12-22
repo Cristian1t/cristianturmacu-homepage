@@ -4,34 +4,47 @@
 
 @theme inline {
   --color-ground: var(--ground);
+  --color-hero: var(--hero);
   --color-panel: var(--panel);
   --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-display: var(--font-rounded), system-ui, sans-serif;
+  --color-device: var(--device);
+  --color-on-device: var(--on-device);
+  --color-shade: var(--shade);
+  --color-orange: #ff6b45;
+  --color-coal: #1a0f0b;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
-/* Butter yellow and midnight indigo are carried over from the 2022 site. */
+/* Orange and near-black. By night the two swap: the page goes dark, the monitor orange. */
 :root {
   color-scheme: light;
-  --ground: #ffe08a;
-  --panel: #fff1c4;
-  --ink: #222035;
-  --soft: #4b4560;
-  --line: #22203533;
-  --accent: #a32f22;
+  --ground: #ffffff;
+  --hero: #ff6b45;
+  --panel: #ffe4da;
+  --ink: #1a0f0b;
+  --soft: #6a5249;
+  --line: #1a0f0b;
+  --accent: #b32f12;
+  --device: #1a0f0b;
+  --on-device: #ffffff;
+  --shade: #c93a1b;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ground: #222035;
-  --panel: #2f2c49;
-  --ink: #f6f0dc;
-  --soft: #bdb7d3;
-  --line: #f6f0dc2e;
-  --accent: #ff9685;
+  --ground: #1a0f0b;
+  --hero: #1a0f0b;
+  --panel: #2b1a14;
+  --ink: #fff1ea;
+  --soft: #d3b8ad;
+  --line: #6a4a3e;
+  --accent: #ff8a69;
+  --device: #ff6b45;
+  --on-device: #1a0f0b;
+  --shade: #8f2a12;
 }
 
 @layer base {
@@ -45,15 +58,16 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid currentColor;
     outline-offset: 3px;
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
     font-weight: 800;
+    font-stretch: 88%;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
