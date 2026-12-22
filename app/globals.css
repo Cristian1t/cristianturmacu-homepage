@@ -13,38 +13,38 @@
   --color-device: var(--device);
   --color-on-device: var(--on-device);
   --color-shade: var(--shade);
-  --color-brand: #8dbbff;
-  --color-on-brand: #0b1730;
+  --color-brand: #dcdad5;
+  --color-on-brand: #151515;
   --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
-/* Light blue and navy. By night the two swap: the page goes dark, the monitor light blue. */
+/* Warm grey and near-black, red for links. By night the two swap: the page goes dark, the monitor grey. */
 :root {
   color-scheme: light;
   --ground: #ffffff;
-  --hero: #8dbbff;
-  --panel: #e3eeff;
-  --ink: #0b1730;
-  --soft: #4a5876;
-  --line: #0b1730;
-  --accent: #1d50b8;
-  --device: #0b1730;
+  --hero: #dcdad5;
+  --panel: #f1f0ed;
+  --ink: #151515;
+  --soft: #57554f;
+  --line: #151515;
+  --accent: #b3261e;
+  --device: #151515;
   --on-device: #ffffff;
-  --shade: #5b8fdd;
+  --shade: #b3b0a8;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ground: #0b1730;
-  --hero: #0b1730;
-  --panel: #152546;
-  --ink: #eef4ff;
-  --soft: #b3c2de;
-  --line: #3d5078;
-  --accent: #8dbbff;
-  --device: #8dbbff;
-  --on-device: #0b1730;
-  --shade: #34598f;
+  --ground: #151515;
+  --hero: #151515;
+  --panel: #242424;
+  --ink: #f5f4f1;
+  --soft: #bdbab3;
+  --line: #53514c;
+  --accent: #ff8d80;
+  --device: #dcdad5;
+  --on-device: #151515;
+  --shade: #6c6a64;
 }
 
 @layer base {
