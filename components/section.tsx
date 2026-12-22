@@ -1,29 +1,27 @@
-import { chakra, shouldForwardProp } from '@chakra-ui/react'
-import { motion } from 'framer-motion'
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
-const StyledDiv = chakra(motion.div, {
-  shouldForwardProp(prop: string): boolean {
-    return shouldForwardProp(prop) || prop === 'transition'
-  }
-})
-
-const Section = ({
-  children,
-  delay
+export function Section({
+  id,
+  title,
+  children
 }: {
+  id: string
+  title: string
   children: ReactNode
-  delay: number
-}) => (
-  <StyledDiv
-    initial={{ y: 10, opacity: 0 }}
-    animate={{ y: 0, opacity: 1 }}
-    /* @ts-ignore */
-    transition={{ duration: 0.8, delay }}
-    mb={6}
-  >
-    {children}
-  </StyledDiv>
-)
-
-export default Section
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="wrap py-14 md:py-20"
+    >
+      <h2
+        id={`${id}-title`}
+        className="mb-8 text-3xl leading-tight md:mb-12 md:text-4xl"
+      >
+        {title}
+      </h2>
+      {children}
+    </section>
+  )
+}

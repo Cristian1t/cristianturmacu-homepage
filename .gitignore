@@ -1,4 +1,7 @@
 node_modules
 .idea
-.pnpm-debug.log
 .next
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel

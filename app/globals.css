@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-rounded), system-ui, sans-serif;
+}
+
+/* Butter yellow and midnight indigo are carried over from the 2022 site. */
+:root {
+  color-scheme: light;
+  --ground: #ffe08a;
+  --panel: #fff1c4;
+  --ink: #222035;
+  --soft: #4b4560;
+  --line: #22203533;
+  --accent: #a32f22;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #222035;
+  --panel: #2f2c49;
+  --ink: #f6f0dc;
+  --soft: #bdb7d3;
+  --line: #f6f0dc2e;
+  --accent: #ff9685;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.25em;
+  &:hover {
+    color: var(--accent);
+  }
+}

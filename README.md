@@ -1,21 +1,22 @@
-## My new Website
+# cristianturmacu.com
 
-Website inspiration: https://www.youtube.com/c/devaslife
-
-3D Model: https://sketchfab.com/dr.badass2142
-
-Commands:
+Personal website of Cristian Turmacu. Next.js (App Router), TypeScript, Tailwind CSS and three.js.
 
 ```bash
-pnpm -init
-pnpm i @chackra-ui/react @emotion/react @emotion/styled framer-motion next react react-dom
-pnpm i -D eslint eslint-config-next prettier
-pnpm i -D typescript 
-pnpm i -D @typescript-eslint/parser @typescript-eslint/eslint-plugin @types/react @types/node
-pnpm i @chakra-ui/icons
-pnpm i @chakra-ui/theme-tools
-pnmp i three
-pnpm i -D @types/three
-pnpm i react-icons
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build
+pnpm lint
+pnpm typecheck
 ```
 
+All projects, timeline entries, skills and links are in `lib/content.ts`. To add a project, add an entry to `projects` and a screenshot in `public/images/projects/`.
+
+`public/computer.glb` is the [retro computer by Brandon Westlake](https://sketchfab.com/dr.badass2142), compressed with:
+
+```bash
+npx @gltf-transform/cli optimize original.glb public/computer.glb \
+  --compress meshopt --texture-compress webp --texture-size 1024 --simplify false
+```
+
+`public/images/computer.webp` is the still image shown until the model loads. It must match the starting angle in `lib/computer-scene.ts`.
